@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Rural patient-similarity reference implementation: evidence-grounded risk estimation with uncertainty routing"
+authors:
+  - family-names: Venganur
+    given-names: Himabindu
+    orcid: "https://orcid.org/0009-0005-4890-3799"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/hvenganur/rural-similarity-reference"

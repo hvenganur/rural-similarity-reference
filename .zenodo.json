@@ -1,0 +1,8 @@
+{
+  "title": "Rural patient-similarity reference implementation: evidence-grounded risk estimation with uncertainty routing for chronic disease care (synthetic Texas records)",
+  "upload_type": "software",
+  "description": "Code, cohort definition, rurality mapping, locked configuration, and split assignment for a reproducible study of patient-similarity decision support with uncertainty routing for rural chronic disease care, using synthetic Synthea records. No real patient data.",
+  "creators": [{"name": "Venganur, Himabindu", "orcid": "0009-0005-4890-3799"}],
+  "license": "MIT",
+  "keywords": ["clinical decision support", "patient similarity", "uncertainty", "fairness", "rural health", "Synthea"]
+}
