@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "locked_on": "2026-12-24 02:48:01.224195",
+  "design": "reference 2023 / validation 2024 / test 2025, patient-disjoint",
+  "group_seed": 2028,
+  "features": [
+    "AGE",
+    "MALE",
+    "DIABETES",
+    "PREDIABETES",
+    "HYPERTENSION",
+    "HEART_FAILURE",
+    "CAD",
+    "CKD",
+    "COPD",
+    "ASTHMA",
+    "OBESITY",
+    "HYPERLIPIDEMIA",
+    "N_DISORDERS",
+    "PRIOR_ER",
+    "PRIOR_INPATIENT",
+    "PRIOR_CLINIC",
+    "N_ACTIVE_MEDS",
+    "INSULIN",
+    "HBA1C",
+    "SBP",
+    "DBP",
+    "BMI",
+    "EGFR",
+    "LDL",
+    "CREATININE",
+    "GLUCOSE",
+    "HBA1C_MISSING",
+    "SBP_MISSING",
+    "DBP_MISSING",
+    "BMI_MISSING",
+    "EGFR_MISSING",
+    "LDL_MISSING",
+    "CREATININE_MISSING",
+    "GLUCOSE_MISSING"
+  ],
+  "excluded_from_inputs": [
+    "RACE",
+    "ETHNICITY",
+    "INSURANCE",
+    "RURAL"
+  ],
+  "ranking": "logistic regression probability",
+  "evidence": "k most similar reference patients, |coef|-weighted",
+  "k_neighbors": 200,
+  "recalibration": {
+    "intercept": 0.0709629960883611,
+    "slope": 0.9000483377683427
+  },
+  "uncertainty_threshold_secondary": 0.10261584106400995,
+  "review_levels": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "test_set": "NOT YET USED"
+}

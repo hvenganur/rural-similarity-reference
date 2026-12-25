@@ -1,10 +1,19 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Rural patient-similarity reference implementation: evidence-grounded risk estimation with uncertainty routing"
+title: "Explainable clinical risk prioritization using patient-similarity evidence: reference implementation"
 authors:
   - family-names: Venganur
     given-names: Himabindu
+    affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0005-4890-3799"
-version: 1.0.0
+version: 2.0.0
+date-released: 2026-12-25
 license: MIT
 repository-code: "https://github.com/hvenganur/rural-similarity-reference"
+references:
+  - type: dataset
+    title: "Synthetic rural Texas patient populations for explainable clinical risk prioritization (version 2 analysis data)"
+    authors:
+      - family-names: Venganur
+        given-names: Himabindu
+    doi: "10.5281/zenodo.25642277"

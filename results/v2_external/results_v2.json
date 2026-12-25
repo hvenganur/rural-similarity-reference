@@ -1,0 +1,412 @@
+{
+  "flow": {
+    "development_population": 15660,
+    "reference_2023": 1642,
+    "external_population": 15790,
+    "external_rural_population": 5475,
+    "external_eligible_2025": 2831,
+    "outcome_rate": {
+      "reference": 0.2052,
+      "test": 0.2158
+    },
+    "rural_share": {
+      "reference": 0.3435,
+      "test": 0.3635
+    }
+  },
+  "config": {
+    "version": 2,
+    "locked_on": "2026-12-24 02:48:01.224195",
+    "design": "reference 2023 / validation 2024 / test 2025, patient-disjoint",
+    "group_seed": 2028,
+    "features": [
+      "AGE",
+      "MALE",
+      "DIABETES",
+      "PREDIABETES",
+      "HYPERTENSION",
+      "HEART_FAILURE",
+      "CAD",
+      "CKD",
+      "COPD",
+      "ASTHMA",
+      "OBESITY",
+      "HYPERLIPIDEMIA",
+      "N_DISORDERS",
+      "PRIOR_ER",
+      "PRIOR_INPATIENT",
+      "PRIOR_CLINIC",
+      "N_ACTIVE_MEDS",
+      "INSULIN",
+      "HBA1C",
+      "SBP",
+      "DBP",
+      "BMI",
+      "EGFR",
+      "LDL",
+      "CREATININE",
+      "GLUCOSE",
+      "HBA1C_MISSING",
+      "SBP_MISSING",
+      "DBP_MISSING",
+      "BMI_MISSING",
+      "EGFR_MISSING",
+      "LDL_MISSING",
+      "CREATININE_MISSING",
+      "GLUCOSE_MISSING"
+    ],
+    "excluded_from_inputs": [
+      "RACE",
+      "ETHNICITY",
+      "INSURANCE",
+      "RURAL"
+    ],
+    "ranking": "logistic regression probability",
+    "evidence": "k most similar reference patients, |coef|-weighted",
+    "k_neighbors": 200,
+    "recalibration": {
+      "intercept": 0.0709629960883611,
+      "slope": 0.9000483377683427
+    },
+    "uncertainty_threshold_secondary": 0.10261584106400995,
+    "review_levels": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "test_set": "USED ONCE on 2026-12-25 21:12:32.012636"
+  },
+  "external": true,
+  "n": 2831,
+  "events": 611,
+  "discrimination": {
+    "Logistic regression": {
+      "AUROC": [
+        0.674367083941552,
+        0.6489663079589505,
+        0.6987866931883497
+      ],
+      "AUPRC": [
+        0.3956198013947698,
+        0.3572677924198475,
+        0.437846004314467
+      ],
+      "Brier": [
+        0.15631570239961257,
+        0.14748179750330173,
+        0.16441230922742553
+      ]
+    },
+    "Gradient boosting": {
+      "AUROC": [
+        0.6364828003125875,
+        0.6100099853891949,
+        0.6610708247681815
+      ],
+      "AUPRC": [
+        0.3471506466757046,
+        0.3104023857221646,
+        0.38651916265940695
+      ],
+      "Brier": [
+        0.17520395359160285,
+        0.16447767234415722,
+        0.1858830763897997
+      ]
+    },
+    "kNN equal weights": {
+      "AUROC": [
+        0.6585353356629955,
+        0.6356582530717556,
+        0.684222740084496
+      ],
+      "AUPRC": [
+        0.34781923227720435,
+        0.3157717208642389,
+        0.3864092184541278
+      ],
+      "Brier": [
+        0.16251647827622748,
+        0.15296400256093254,
+        0.17163042100847758
+      ]
+    },
+    "kNN risk-aligned": {
+      "AUROC": [
+        0.6748219578006812,
+        0.6507781736269066,
+        0.6994778805002354
+      ],
+      "AUPRC": [
+        0.36233604027805416,
+        0.3309583967134456,
+        0.4029077926232775
+      ],
+      "Brier": [
+        0.15837026920991393,
+        0.14979096686282978,
+        0.16652038342861133
+      ]
+    }
+  },
+  "auroc_diff_knn_minus_lr": [
+    0.0004548738591292345,
+    -0.012066687589520769,
+    0.013932040475251924
+  ],
+  "calibration": {
+    "Logistic regression": {
+      "mean_pred": 0.21892167634123655,
+      "observed": 0.21582479689155776,
+      "slope": 0.7896755226755711,
+      "intercept": -0.2756852450726334,
+      "quintiles": [
+        [
+          567.0,
+          0.1023,
+          0.1111
+        ],
+        [
+          566.0,
+          0.1357,
+          0.1396
+        ],
+        [
+          566.0,
+          0.1705,
+          0.1802
+        ],
+        [
+          566.0,
+          0.2351,
+          0.242
+        ],
+        [
+          566.0,
+          0.4512,
+          0.4064
+        ]
+      ]
+    },
+    "kNN raw": {
+      "mean_pred": 0.17596079123984457,
+      "observed": 0.21582479689155776,
+      "slope": 1.239728616605193,
+      "intercept": 0.6179094937708955,
+      "quintiles": [
+        [
+          613.0,
+          0.0927,
+          0.1142
+        ],
+        [
+          574.0,
+          0.1287,
+          0.1359
+        ],
+        [
+          556.0,
+          0.1582,
+          0.1817
+        ],
+        [
+          537.0,
+          0.2075,
+          0.2533
+        ],
+        [
+          551.0,
+          0.305,
+          0.4102
+        ]
+      ]
+    },
+    "kNN recalibrated": {
+      "mean_pred": 0.20856217694027573,
+      "observed": 0.21582479689155776,
+      "slope": 1.3769205458818357,
+      "intercept": 0.5194315268391656,
+      "quintiles": [
+        [
+          613.0,
+          0.121,
+          0.1142
+        ],
+        [
+          574.0,
+          0.161,
+          0.1359
+        ],
+        [
+          556.0,
+          0.1925,
+          0.1817
+        ],
+        [
+          537.0,
+          0.2431,
+          0.2533
+        ],
+        [
+          551.0,
+          0.3381,
+          0.4102
+        ]
+      ]
+    }
+  },
+  "review": {
+    "LR ranking (primary)@0.1": [
+      0.2160392798690671,
+      0.19199066022544284,
+      0.24362398832160329
+    ],
+    "kNN ranking@0.1": [
+      0.20949263502454993,
+      0.18657727303824315,
+      0.23604099659161826
+    ],
+    "uncertain-first@0.1": [
+      0.2160392798690671,
+      0.18518055555555554,
+      0.24166990500863558
+    ],
+    "LR ranking (primary)@0.2": [
+      0.37643207855973815,
+      0.3423362322390985,
+      0.4069207118501207
+    ],
+    "kNN ranking@0.2": [
+      0.37152209492635024,
+      0.3467298735330068,
+      0.4085300023167812
+    ],
+    "uncertain-first@0.2": [
+      0.35515548281505727,
+      0.3218722890378549,
+      0.3855888030888031
+    ],
+    "LR ranking (primary)@0.3": [
+      0.48936170212765956,
+      0.4574230475671623,
+      0.5270980743394537
+    ],
+    "kNN ranking@0.3": [
+      0.49427168576104746,
+      0.4650396341463415,
+      0.5328658623008561
+    ],
+    "uncertain-first@0.3": [
+      0.4795417348608838,
+      0.4479301574432472,
+      0.5177680056535641
+    ]
+  },
+  "flag_secondary": {
+    "n_flagged": 374,
+    "rate": 0.13210879547862947,
+    "outcome_flagged": 0.37967914438502676,
+    "outcome_unflagged": 0.1908831908831909,
+    "knn_lower_than_lr": 369,
+    "adjusted_or_ci_p": [
+      0.4888081537904436,
+      0.34051257333620316,
+      0.7016874850495239,
+      0.00010419163056545085
+    ]
+  },
+  "evidence": {
+    "same_major_condition_profile": [
+      0.625,
+      0.645
+    ],
+    "median_abs_age_diff_years": [
+      11.723477070499655,
+      13.434633812457214
+    ],
+    "same_prior_er_status": [
+      0.9,
+      0.715
+    ],
+    "rural_share_neighbors_of_rural": 0.35,
+    "stability_jaccard_median": 0.46267656360196796,
+    "stability_estimate_sd_median": 0.013124404748406685,
+    "spearman_knn_lr": 0.8447795412945056,
+    "top20_overlap_knn_lr": 0.7561837455830389
+  },
+  "ablation_oversampling": {
+    "with": {
+      "pool": 1642,
+      "rural_auroc": 0.6701415293620616,
+      "urban_auroc": 0.6767645945289233,
+      "rural_share_neighbors_of_rural": 0.35
+    },
+    "without": {
+      "pool": 1165,
+      "rural_auroc": 0.669069497253908,
+      "urban_auroc": 0.6814001103783944,
+      "rural_share_neighbors_of_rural": 0.1
+    }
+  },
+  "examples": [
+    {
+      "label": "highest LR risk",
+      "age": 109.12525667351129,
+      "sex": "F",
+      "conditions": [
+        "DIABETES",
+        "HYPERTENSION",
+        "CKD"
+      ],
+      "prior_er": 44,
+      "lr_risk": 0.9921493817566533,
+      "neighbors_with_outcome": 62,
+      "k": 200,
+      "wilson": [
+        0.24998842733633997,
+        0.377173054912622
+      ],
+      "neighbor_median_age": 64.7734428473648,
+      "neighbor_same_profile": 0.49,
+      "outcome": 1
+    },
+    {
+      "label": "20th percentile from top",
+      "age": 71.33196440793976,
+      "sex": "F",
+      "conditions": [
+        "COPD"
+      ],
+      "prior_er": 0,
+      "lr_risk": 0.2856384178095234,
+      "neighbors_with_outcome": 28,
+      "k": 200,
+      "wilson": [
+        0.09866918625271481,
+        0.19489993800847627
+      ],
+      "neighbor_median_age": 53.20191649555099,
+      "neighbor_same_profile": 0.135,
+      "outcome": 0
+    },
+    {
+      "label": "lowest LR risk",
+      "age": 66.25325119780972,
+      "sex": "F",
+      "conditions": [
+        "DIABETES"
+      ],
+      "prior_er": 0,
+      "lr_risk": 0.05327622912001464,
+      "neighbors_with_outcome": 19,
+      "k": 200,
+      "wilson": [
+        0.06166261364986359,
+        0.14360265114397636
+      ],
+      "neighbor_median_age": 50.290212183436005,
+      "neighbor_same_profile": 0.155,
+      "outcome": 0
+    }
+  ]
+}

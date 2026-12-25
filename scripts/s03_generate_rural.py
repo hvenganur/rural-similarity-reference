@@ -9,6 +9,7 @@ ap.add_argument("--rucc", required=True)
 ap.add_argument("--jar", default="synthea.jar")
 ap.add_argument("--towns", type=int, default=60)
 ap.add_argument("--total", type=int, default=4000)
+ap.add_argument("--seed-base", type=int, default=3000, help="town k uses seed seed_base + k (3000 = development cohort)")
 a = ap.parse_args()
 f2r, n2r = rucc_maps(a.rucc)
 p = classify_rurality(pd.read_parquet(os.path.join(a.data, "parquet", "main", "patients.parquet")), f2r, n2r)
@@ -21,7 +22,7 @@ for k, (town, n) in enumerate(alloc.items(), start=1):
     if os.path.exists(os.path.join(out, "csv", "patients.csv")):
         continue
     os.makedirs(out, exist_ok=True)
-    seed = str(3000 + k)
+    seed = str(a.seed_base + k)
     args = ["java", "-jar", a.jar, "-s", seed, "-cs", seed, "-r", REF_DATE, "-p", str(n),
             f"--exporter.baseDirectory={out}/", "--exporter.csv.export=true", "--exporter.fhir.export=false",
             f"--exporter.csv.excluded_files={EXCLUDED}", "Texas", town]
