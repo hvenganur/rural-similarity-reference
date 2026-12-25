@@ -1,8 +1,10 @@
 {
-  "title": "Rural patient-similarity reference implementation: evidence-grounded risk estimation with uncertainty routing for chronic disease care (synthetic Texas records)",
+  "title": "Explainable clinical risk prioritization using patient-similarity evidence: reference implementation (synthetic rural Texas records)",
   "upload_type": "software",
-  "description": "Code, cohort definition, rurality mapping, locked configuration, and split assignment for a reproducible study of patient-similarity decision support with uncertainty routing for rural chronic disease care, using synthetic Synthea records. No real patient data.",
-  "creators": [{"name": "Venganur, Himabindu", "orcid": "0009-0005-4890-3799"}],
+  "description": "Code, cohort definition, rurality mapping, locked configurations, results, and manuscript-number scripts for a reproducible study in which logistic regression ranks patients and risk-aligned patient similarity supplies case-based evidence, evaluated chronologically and on an independently generated external population of synthetic Synthea records. Version 2 adds the chronological patient-disjoint design, the external test, evidence-quality measures, and documentation of the external-data regeneration. The exact analyzed datasets are archived at doi:10.5281/zenodo.25642277. No real patient data.",
+  "creators": [{"name": "Venganur, Himabindu", "affiliation": "Independent Researcher", "orcid": "0009-0005-4890-3799"}],
   "license": "MIT",
-  "keywords": ["clinical decision support", "patient similarity", "uncertainty", "fairness", "rural health", "Synthea"]
+  "version": "2.0",
+  "keywords": ["clinical decision support", "patient similarity", "explainable AI", "risk prioritization", "fairness", "rural health", "Synthea"],
+  "related_identifiers": [{"identifier": "10.5281/zenodo.25642277", "relation": "references", "resource_type": "dataset", "scheme": "doi"}]
 }
